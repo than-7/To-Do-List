@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>TaskFlow - To-Do List</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='app.js') }}">
+    </script>
+</head>
+
+<body>
+
+<main>
+
+    <header>
+        <h1>TaskFlow</h1>
+        <p>Manage your daily tasks</p>
+    </header>
+
+    <!-- Dashboard -->
+
+    <section class="stats">
+
+        <article>
+            <small>Total Tasks</small>
+            <strong id="total">0</strong>
+        </article>
+
+        <article>
+            <small>Pending</small>
+            <strong id="pending">0</strong>
+        </article>
+
+        <article>
+            <small>Completed</small>
+            <strong id="completed">0</strong>
+        </article>
+
+    </section>
+
+    <!-- Create and Update Task -->
+
+    <section class="panel">
+
+        <h2 id="form-heading">Add a task</h2>
+
+        <form id="task-form">
+
+            <label>Task Title
+                <input
+                    type="text"
+                    id="title"
+                    maxlength="150"
+                    placeholder="Enter task title"
+                    required>
+            </label>
+
+            <label>Description
+                <textarea
+                    id="description"
+                    maxlength="2000"
+                    placeholder="Enter description">
+                </textarea>
+            </label>
+
+            <label>Priority
+                <select id="priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>
+                        Medium
+                    </option>
+                    <option value="high">High</option>
+                </select>
+            </label>
+
+            <label>Due Date
+                <input type="date" id="due-date">
+            </label>
+
+            <button type="submit" id="submit">
+                Add Task
+            </button>
+
+            <button type="button"
+                    id="cancel"
+                    class="secondary"
+                    hidden>
+                Cancel Edit
+            </button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+    </section>
+
+    <!-- Search and Filter Tasks -->
+
+    <section class="panel">
+
+        <h2>My Tasks</h2>
+
+        <div class="filters">
+
+            <input type="search"
+                   id="search"
+                   placeholder="Search tasks">
+
+            <select id="status">
+                <option value="all">All</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+            </select>
+
+            <select id="filter-priority">
+                <option value="all">All priorities</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+
+        </div>
+
+        <div id="tasks"></div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

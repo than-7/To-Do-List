@@ -1,0 +1,160 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #2c3c55;
+    color: #172434;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+header {
+    text-align: center;
+}
+
+h1 {
+    font-size: 42px;
+    color: #11dfb2;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #cda6a6;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.stats article {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stats strong {
+    display: block;
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #0000000a;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #cdd7e0;
+    border-radius: 6px;
+    font: inherit;
+}
+
+button {
+    padding: 10px 15px;
+    background: #167e68;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+button.secondary {
+    background: #edf1f5;
+    color: #172434;
+}
+
+button.danger {
+    background: #dc3545;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #dddddd;
+    gap: 12px;
+    overflow-wrap: anywhere;
+}
+
+.task h3 {
+    margin: 0;
+}
+
+.task.done h3 {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.meta {
+    font-size: 12px;
+    color: #586779;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .task {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stats article {
+        padding: 10px;
+    }
+}
