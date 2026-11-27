@@ -125,6 +125,55 @@ Expected terminal output:
 
 
 Open http://127.0.0.1:5000.
+--------------------------------------
+If problem occur
+
+* Serving Flask app 'app'
+ * Debug mode: on
+Address already in use
+Port 5000 is in use by another program. Either identify and stop that program, or start the server with a different port.
+
+
+
+Port 5000 is already being used by another process. You can stop that process in Ubuntu.
+
+Method 1: Find and kill the process (recommended)
+Step 1 – Find which process is using port 5000:
+
+sudo lsof -i :5000
+
+Example output:
+
+COMMAND PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+python  1234 user   3u  IPv4 ...    TCP *:5000 (LISTEN)
+Step 2 – Kill the process
+
+Replace 1234 with the actual PID from your output:
+
+sudo kill -9 1234
+
+Step 3 – Run Flask again:
+
+python app.py
+
+Method 2: One command to free port 5000
+sudo fuser -k 5000/tcp
+
+Then:
+
+python app.py
+
+Method 3: Use another port (alternative)
+In app.py:
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5001)
+
+Then run:
+
+python app.py
+=-=========================================
+
 
 The tasks.db SQLite database will be created automatically.
 Step 10: Test CRUD operations using Postman
